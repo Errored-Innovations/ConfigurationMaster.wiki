@@ -1,6 +1,6 @@
 At the top of each configuration is the header, which is automatically generated to add some sort of introduction to the configuration. Here's how it looks in AdvancedTeleport, by me and Niestrat99:
 
-gimme a bit i don't have access to at rn
+![](https://i.gyazo.com/068efb2ad15206b01ab3960f7e83d02a.png)
 
 It is compromised of the following:
 - The plugin name at the very top, centered in the middle.
