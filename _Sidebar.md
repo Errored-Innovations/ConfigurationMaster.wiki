@@ -1,6 +1,5 @@
 ## ConfigurationMaster
 - Home
-- Why use ConfigurationMaster?
 - How does it work?
 - Useful Links
 
