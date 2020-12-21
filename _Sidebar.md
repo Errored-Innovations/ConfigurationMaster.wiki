@@ -1,7 +1,5 @@
 ## ConfigurationMaster
 - Home
-- How does it work?
-- Useful Links
 
 ***
 ### Basics
