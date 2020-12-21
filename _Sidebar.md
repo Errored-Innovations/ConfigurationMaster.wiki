@@ -1,5 +1,5 @@
 ## ConfigurationMaster
-- Home
+- [Home](https://github.com/Thatsmusic99/ConfigurationMaster/wiki)
 
 ***
 ### Basics
