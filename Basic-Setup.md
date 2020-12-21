@@ -17,6 +17,8 @@ For managing your dependencies, you are recommended to use a framework such as M
 <details>
   <summary>Maven Setup</summary>
 
+***
+
 As of currently, ConfigurationMaster uses Jitpack to host its jar file. To access it, add in the repository and dependency:
 
 ```xml
@@ -37,6 +39,48 @@ As of currently, ConfigurationMaster uses Jitpack to host its jar file. To acces
 ```
 
 If you are planning on shading the utility into your plugin, you need to remove the provided scope (since it tells Maven that the library will be present upon running and does not need shading).
+
+After this, you need to add the Maven shade plugin to your pom.xml file. This is easily done by inserting the following towards the top of your pom.xml, above dependencies and repositories:
+
+```xml
+<build>
+    <plugins>
+        <plugin>
+            <!-- The Maven shade plugin itself. -->
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-shade-plugin</artifactId>
+            <version>3.1.1</version>
+            <configuration>
+                <artifactSet>
+                    <!-- Include ConfigurationMaster in the shaded jar. -->
+                    <includes>
+                        <include>com.github.Thatsmusic99:ConfigurationMaster</include>
+                    </includes>
+                </artifactSet>
+                <!-- This is optional - this renames the original package of CM to your own. -->
+                <relocations>
+                    <relocation>
+                        <pattern>io.github.thatsmusic99.configurationmaster</pattern>
+                        <shadedPattern>com.pluginauthor.myplugin.configurationmaster</shadedPattern>
+                    </relocation>
+                </relocations>
+            </configuration>
+            <executions>
+                <execution>
+                    <phase>package</phase>
+                    <goals>
+                        <goal>shade</goal>
+                    </goals>
+                </execution>
+            </executions>
+        </plugin>
+    </plugins>
+</build>
+```
+Now, ConfigurationMaster should be saved to your jar when Maven is refreshed.
+
+***
+
 </details>
 
 # Initialisation
