@@ -1,6 +1,11 @@
 As ConfigurationMaster is a utility rather than a functional plugin, developers must know how to utilise it within their plugins.
 
-Contents
+Before you do use the utility, it's recommended that you have some sort of background knowledge with Java and using the Bukkit API. 
+
+Contents:
+- Dependency Management
+- Initialisation
+- Loading Default Values
 
 # Dependency Management
 ConfigurationMaster can be used as a dependency in two different ways: as a separate plugin or a shaded dependency.
@@ -47,9 +52,59 @@ public class MyConfigFile extends CMFile {
 ```java
 CMFile myConfigFile = new CMFile();
 ```
-Because CMFile is abstract though, it will initialise a method called `loadDefaults`:
+When initialising CMFile, you need two arguments: your plugin and the name of the config.
+
+If you're declaring the config inside your main class, that makes life easier, as you can just do this, where the config is going to be named "config.yml":
 ```java
-CMFile myConfigFile = new CMFile() {
+public class MyPlugin extends JavaPlugin {
+
+    @Override
+    public void onEnable() {
+        CMFile myConfigFile = new CMFile(this, "config");
+    }
+
+}
+```
+However, if you're either extending the class or declaring the config elsewhere, you have to get the plugin instance.
+
+If you're unfamiliar with instances, you can easily set one up to get your plugin's main class smoothly and easily:
+
+```java
+public class MyPlugin extends JavaPlugin {
+
+    // Creates a private static place to store the instance.
+    private static MyPlugin instance;
+
+    @Override
+    public void onEnable() {
+        // Make the instance the one currently running onEnable.
+        instance = this;
+    }
+
+    public static MyPlugin getInstance() {
+        // Then return it.
+        return instance;
+    }
+}
+```
+From there, you can use it through either of the following examples, depending on what you're doing:
+```java
+CMFile myConfigFile = new CMFile(MyPlugin.getInstance(), "config");
+```
+```java
+public class MyConfigFile extends CMFile {
+
+    public MyConfigFile() {
+        super(MyPlugin.getInstance(), "config");
+    }
+}
+```
+
+# Loading Default Values
+
+Because CMFile is abstract, it will initialise a method called `loadDefaults`:
+```java
+CMFile myConfigFile = new CMFile(this, "config") {
     @Override
     public void loadDefaults() {
 
@@ -58,7 +113,7 @@ CMFile myConfigFile = new CMFile() {
 ```
 This is where the utility prefers you declare your default values. To try and keep the system as familiar as possible, you can add default values using the `addDefault` method, which also follows Bukkit's config system:
 ```java
-CMFile myConfigFile = new CMFile() {
+CMFile myConfigFile = new CMFile(this, "config") {
     @Override
     public void loadDefaults() {
         addDefault("foo", "bar");
@@ -67,7 +122,7 @@ CMFile myConfigFile = new CMFile() {
 ```
 However, if you want to add comments, then there are two ways this can be done; either by using an alternative `addDefault` method or the `addComment` method:
 ```java 
-CMFile myConfigFile = new CMFile() {
+CMFile myConfigFile = new CMFile(this, "config") {
     @Override
     public void loadDefaults() {
         // Using addComment
@@ -78,8 +133,65 @@ CMFile myConfigFile = new CMFile() {
     }
 };
 ```
+If you want, you can also add a section to the config, using the `addSection` method:
+```java 
+CMFile myConfigFile = new CMFile(this, "config") {
+    @Override
+    public void loadDefaults() {
+        // Add a section
+        addSection("Important Stuff");
+        // Using addComment
+        addComment("Hello, world!");
+        addDefault("foo", "bar");
+        // Using addDefault
+        addDefault("test", "test1", "Testing 1, testing 2!");
+    }
+};
+```
+
+Now that you have your default options set up, you're free to either load the configuration or tweak some of the header options, which will be described in a separate page. In this situation, we'll just load the config.
+
+```java
+myConfigFile.load();
+```
+And that is the basics of ConfigurationMaster! This leaves you with the code:
+```java
+CMFile myConfigFile = new CMFile(this, "config") {
+    @Override
+    public void loadDefaults() {
+        // Add a section
+        addSection("Important Stuff");
+        // Using addComment
+        addComment("Hello, world!");
+        addDefault("foo", "bar");
+        // Using addDefault
+        addDefault("test", "test1", "Testing 1, testing 2!");
+    }
+};
+myConfigFile.load();
+```
+or 
+```java
+public class MyConfigFile extends CMFile {
+
+    public MyConfigFile() {
+        super(MyPlugin.getInstance(), "config");
+        load();
+    }
+
+    @Override
+    public void loadDefaults() {
+        // Add a section
+        addSection("Important Stuff");
+        // Using addComment
+        addComment("Hello, world!");
+        addDefault("foo", "bar");
+        // Using addDefault
+        addDefault("test", "test1", "Testing 1, testing 2!");
+    }
+}
+```
 To later reload the config, just use the reload method:
 ```java
 myConfigFile.reload();
 ```
-
