@@ -5,10 +5,10 @@
 
 ***
 ### Basics
-- Basic Setup
-  - Dependency Management
-  - Initialisation
-  - Loading Default Values
+- [Basic Setup](https://github.com/Thatsmusic99/ConfigurationMaster/wiki/Basic-Setup)
+  - [Dependency Management](https://github.com/Thatsmusic99/ConfigurationMaster/wiki/Basic-Setup#dependency-management)
+  - [Initialisation](https://github.com/Thatsmusic99/ConfigurationMaster/wiki/Basic-Setup#initialisation)
+  - [Loading Default Values](https://github.com/Thatsmusic99/ConfigurationMaster/wiki/Basic-Setup#loading-default-values)
 - Config Migration
 - Post-save Operations
 
