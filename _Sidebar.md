@@ -1,3 +1,4 @@
+![](https://i.imgur.com/kuJ16Mg.png)
 ## ConfigurationMaster
 - [Home](https://github.com/Thatsmusic99/ConfigurationMaster/wiki)
 
