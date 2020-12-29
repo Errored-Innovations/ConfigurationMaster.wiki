@@ -192,6 +192,19 @@ CMFile myConfigFile = new CMFile(this, "config") {
     }
 };
 ```
+CM adds comments and options in the order they were added. So in the resulting config, you will have the section "Important Stuff" first, followed by the comment "Hello, world!", the option foo with the value "bar" and the option `test` with the value "test1" and the comment "Testing 1, testing 2!":
+
+```yaml
+###################
+# Important Stuff #
+###################
+
+# Hello, world!
+foo: bar
+
+# Testing 1, testing 2!
+test: test1
+```
 
 Now that you have your default options set up, you're free to either load the configuration or tweak some of the header options, which will be described in a separate page. In this situation, we'll just load the config.
 
