@@ -9,7 +9,9 @@
   - [Initialisation](https://github.com/Thatsmusic99/ConfigurationMaster/wiki/Basic-Setup#initialisation)
   - [Loading Default Values](https://github.com/Thatsmusic99/ConfigurationMaster/wiki/Basic-Setup#loading-default-values)
   - [Fetching Values](https://github.com/Thatsmusic99/ConfigurationMaster/wiki/Basic-Setup#fetching-values)
-- Config Migration
+- [Config Migration](https://github.com/Thatsmusic99/ConfigurationMaster/wiki/Config-Migration)
+  - [When to move options over](https://github.com/Thatsmusic99/ConfigurationMaster/wiki/Config-Migration#when-to-move-options-over)
+  - [Moving options](https://github.com/Thatsmusic99/ConfigurationMaster/wiki/Config-Migration#moving-options)
 - Post-save Operations
 
 ***
