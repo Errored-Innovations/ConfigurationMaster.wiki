@@ -3,10 +3,10 @@ As ConfigurationMaster is a utility rather than a functional plugin, developers 
 Before you do use the utility, it's recommended that you have some sort of background knowledge with Java and using the Bukkit API. This is assumed when you start using the utility.
 
 Contents:
-- Dependency Management
-- Initialisation
-- Loading Default Values
-- Fetching Values
+- [Dependency Management](https://github.com/Thatsmusic99/ConfigurationMaster/wiki/Basic-Setup#dependency-management)
+- [Initialisation](https://github.com/Thatsmusic99/ConfigurationMaster/wiki/Basic-Setup#initialisation)
+- [Loading Default Values](https://github.com/Thatsmusic99/ConfigurationMaster/wiki/Basic-Setup#loading-default-values)
+- [Fetching Values](https://github.com/Thatsmusic99/ConfigurationMaster/wiki/Basic-Setup#fetching-values)
 
 # Dependency Management
 ConfigurationMaster can be used as a dependency in two different ways: as a separate plugin or a shaded dependency.
