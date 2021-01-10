@@ -8,24 +8,26 @@ It is compromised of the following:
 - The plugin description.
 - External links to other useful sources that may be important to the plugin user.
 
-Whilst it does a lot of the work itself, some plugin developers may want their own title or even none at all. In which case, these are the methods you want to know about.
+Whilst it does a lot of the work itself, some plugin developers may want their own title or even none at all. In which case, you will need to follow this guide.
 
-As of currently, CM requires you to override the methods provided in order to customise their title. However, this will hopefully change in the future and you'll be able to change title properties through a setter.
+All modifications made to headers must be complete before calling the `#load` method.
 
+Examples of this are below:
 <details>
-<summary>Subclass</summary>
+<summary>CMFile Subclass</summary>
 
 ```java
 public class MyConfigFile extends CMFile {
+
+    public MyConfigFile() {
+        super(MyPlugin.getInstance(), "config");
+        setTitle("My cool plugin!");
+        load();
+    }
     
     @Override
     public void loadDefaults() {
         // ...
-    }
-
-    @Override 
-    public String getTitle() {
-        return "My Config Title";
     }
 } 
 ```
@@ -40,28 +42,33 @@ CMFile myConfigFile = new CMFile() {
     public void loadDefaults() {
         // ...
     }
-
-    @Override
-    public String getTitle() {
-        return "My Config Title";
-    }
 }
+myConfigFile.setTitle("My Config Title");
+myConfigFile.load();
 ```
 
 </details>
 
-### `getTitle`
-**Return Type:** String  
-**Description:** This is the title displayed at the very start of the header, often aligned in the center.
+### `setTitle`
+**Description:** This is the title displayed at the very start of the header, often aligned in the center.  
+**Arguments:** `String title` - the title to be set.
 
-### `getSubtitle`
-**Return Type:** String  
-**Description:** The subtitle displayed after the title.
+### `setSubtitle`
+**Description:** The subtitle displayed after the title.  
+**Arguments:** `String subtitle` - the subtitle to be set.
 
-### `getDescription`
-**Return Type:** String  
-**Description:** The description of the plugin to be placed in the second section of the header. 
+### `setDescription`
+**Description:** The description of the plugin to be placed in the second section of the header.  
+**Arguments:** `String description` - the description to be set.
 
-### `getExternalLinks`
-**Return Type:** HashMap<String, String>  
-**Description:** A list of external links - the key of the HashMap is the name of the link (e.g. Github, Wiki, Source, Discord) and the value is the link itself.
+### `addLink`
+**Description:** Adds a link below the description.  
+**Arguments:** `String name, String link` - the name describing the link, then the link itself.  
+
+### `removeLink`
+**Description:** Removes a link that was previously added, not really needed but... use it if you need it.  
+**Arguments:** `String name` - the name of the link to be removed.
+
+### `setDefaultTitleWidth`
+**Description:** Sets the default title width to a different minimum. Throws an error if set below 20.  
+**Arguments:** `int defaultTitleWidth` - the width to be set to.
