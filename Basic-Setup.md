@@ -6,6 +6,7 @@ Contents:
 - Dependency Management
 - Initialisation
 - Loading Default Values
+- Fetching Values
 
 # Dependency Management
 ConfigurationMaster can be used as a dependency in two different ways: as a separate plugin or a shaded dependency.
@@ -251,4 +252,12 @@ public class MyConfigFile extends CMFile {
 To later reload the config, just use the reload method:
 ```java
 myConfigFile.reload();
+```
+
+# Fetching Values
+CM has no inbuilt methods for fetching values as it handles the layout of the configuration. 
+
+Thus, you would fetch config values simply using the #getConfig method and using the Bukkit API, as per usual.
+```java
+String bar = myConfigFile.getConfig().getString("foo");
 ```
