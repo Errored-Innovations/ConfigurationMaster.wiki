@@ -1,6 +1,6 @@
 As ConfigurationMaster is a utility rather than a functional plugin, developers must know how to utilise it within their plugins.
 
-Before you do use the utility, it's recommended that you have some sort of background knowledge with Java and using the Bukkit API. 
+Before you do use the utility, it's recommended that you have some sort of background knowledge with Java and using the Bukkit API. This is assumed when you start using the utility.
 
 Contents:
 - Dependency Management
