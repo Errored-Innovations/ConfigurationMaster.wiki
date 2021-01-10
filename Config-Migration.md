@@ -3,8 +3,8 @@ If you plan on moving from your old configuration to a new configuration, then C
 This page will explain how such works and how to use it effectively.
 
 Contents:
-- When to move options over
-- Moving options
+- [When to move options over](https://github.com/Thatsmusic99/ConfigurationMaster/wiki/Config-Migration#when-to-move-options-over)
+- [Moving options](https://github.com/Thatsmusic99/ConfigurationMaster/wiki/Config-Migration#moving-options)
 
 # When to move options over
 CM has a dedicated method for moving options from old formats to their new ones, doing all of the hard work for you.
