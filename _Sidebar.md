@@ -17,4 +17,4 @@
 - Best Practices
 - Comments
 - Sections
-- Headers
+- [Headers](https://github.com/Thatsmusic99/ConfigurationMaster/wiki/Config-Headers)
