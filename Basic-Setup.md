@@ -25,15 +25,15 @@ As of currently, ConfigurationMaster uses Jitpack to host its jar file. To acces
 ```xml
 <repositories>
 	<repository>
-	    <id>jitpack.io</id>
-	    <url>https://jitpack.io</url>
+	    <id>cm-repo</id>
+	    <url>https://ci.pluginwiki.us/plugin/repository/everything/</url>
 	</repository>
     </repositories>
     <dependencies>
         <dependency>
             <groupId>com.github.Thatsmusic99</groupId>
 	    <artifactId>ConfigurationMaster</artifactId>
-	    <version>v1.0-BETA-1</version>
+	    <version>v1.0.1</version>
             <scope>provided</scope>
 	</dependency>
     </dependencies>
