@@ -4,7 +4,7 @@ This wiki outlines the basic and advanced functions of the ConfigurationMaster u
 
 Links:
 - [**Discord**](https://discord.gg/eu8h3BG)
-- [**Javadocs**](https://thatsmusic99.github.io/ConfigurationMaster/)
+- [**Javadocs**](https://errored-innovations.github.io/ConfigurationMaster/)
 
 ## What is ConfigurationMaster?
 It is an API for Bukkit - including the majority of its forks, such as Spigot, Paper and Tuinity - which expands upon and improves experience related to using config files. It is considered one of the first of its kind to serve such a purpose and solve the problems that it does.
